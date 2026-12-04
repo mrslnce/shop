@@ -1,0 +1,46 @@
+[
+  {
+    "requirement": "Class Diagram",
+    "evidence": "docs/uml/class-*.puml; docs/diagrams/class-*.svg"
+  },
+  {
+    "requirement": "Object Diagram",
+    "evidence": "docs/uml/object-paid-order.puml"
+  },
+  {
+    "requirement": "Activity Diagram",
+    "evidence": "docs/uml/activity-checkout.puml; activity-payment.puml"
+  },
+  {
+    "requirement": "Component Diagram",
+    "evidence": "docs/uml/component-system.puml"
+  },
+  {
+    "requirement": "Deployment Diagram",
+    "evidence": "docs/uml/deployment-system.puml"
+  },
+  {
+    "requirement": "SOLID",
+    "evidence": "source commit a2890f2; report sections 3-4"
+  },
+  {
+    "requirement": "Sequence bonus",
+    "evidence": "docs/uml/sequence-payment.puml"
+  },
+  {
+    "requirement": "Design PDF",
+    "evidence": "output/pdf/phase2-design.pdf"
+  },
+  {
+    "requirement": "Editable report",
+    "evidence": "docs/design-report.html; docs/build_design.py"
+  },
+  {
+    "requirement": "Team details",
+    "evidence": "cover; README"
+  },
+  {
+    "requirement": "Branching / peer review",
+    "evidence": "README workflow; real GitHub PRs remain required"
+  }
+]

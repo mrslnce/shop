@@ -1,0 +1,40 @@
+{
+  "codeBranch": "feature/phase2-design",
+  "codeCommit": "a2890f2",
+  "codeTests": {
+    "tests": 62,
+    "failures": 0,
+    "errors": 0,
+    "isolatedSourceArchive": true
+  },
+  "umlSourceFiles": 15,
+  "designPdfPages": 24,
+  "documentationCommitted": true,
+  "featurePushed": false,
+  "pullRequestCreated": false,
+  "peerReviewCompleted": false,
+  "mergedToDevelop": false,
+  "mergedToMain": false,
+  "blocker": null,
+  "team": [
+    {
+      "name": "متین محمدی",
+      "studentId": "40228073",
+      "branch": "dev-matin",
+      "declaredResponsibility": "Backend: domains other than accounts"
+    },
+    {
+      "name": "پوریا ارجمندی",
+      "studentId": "40213404",
+      "branch": "dev-pori",
+      "declaredResponsibility": "Backend: accounts/users"
+    }
+  ],
+  "pullRequestOwner": "user",
+  "nextActions": [
+    "Push feature/phase2-design when ready",
+    "Create PR: feature/phase2-design -> dev-matin",
+    "Create PR: dev-matin -> develop; obtain review from Pouria",
+    "Integrate reviewed member work; PR develop -> main"
+  ]
+}
