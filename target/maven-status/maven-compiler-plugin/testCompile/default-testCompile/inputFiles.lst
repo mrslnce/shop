@@ -1,0 +1,12 @@
+/home/matin/workspace/uni-dev/software-eng/shop/src/test/java/ir/ac/store/AccountServiceTest.java
+/home/matin/workspace/uni-dev/software-eng/shop/src/test/java/ir/ac/store/CartOrderServiceTest.java
+/home/matin/workspace/uni-dev/software-eng/shop/src/test/java/ir/ac/store/CatalogServiceTest.java
+/home/matin/workspace/uni-dev/software-eng/shop/src/test/java/ir/ac/store/CliTest.java
+/home/matin/workspace/uni-dev/software-eng/shop/src/test/java/ir/ac/store/FeedbackInventoryTest.java
+/home/matin/workspace/uni-dev/software-eng/shop/src/test/java/ir/ac/store/Fixture.java
+/home/matin/workspace/uni-dev/software-eng/shop/src/test/java/ir/ac/store/GatewayContractTest.java
+/home/matin/workspace/uni-dev/software-eng/shop/src/test/java/ir/ac/store/ModelTest.java
+/home/matin/workspace/uni-dev/software-eng/shop/src/test/java/ir/ac/store/PaymentServiceTest.java
+/home/matin/workspace/uni-dev/software-eng/shop/src/test/java/ir/ac/store/RepositoryContractTest.java
+/home/matin/workspace/uni-dev/software-eng/shop/src/test/java/ir/ac/store/WorkflowAtomicityTest.java
+/home/matin/workspace/uni-dev/software-eng/shop/src/test/java/ir/ac/store/architecture/ModuleArchitectureTest.java

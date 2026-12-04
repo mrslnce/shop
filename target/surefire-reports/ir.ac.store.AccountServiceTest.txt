@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: ir.ac.store.AccountServiceTest
+-------------------------------------------------------------------------------
+Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.955 s -- in ir.ac.store.AccountServiceTest
