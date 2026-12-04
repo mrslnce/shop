@@ -1,0 +1,57 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam ArrowColor #33546A
+skinparam classBackgroundColor #EDF4F7
+skinparam classBorderColor #33546A
+skinparam componentBackgroundColor #EDF4F7
+skinparam packageBackgroundColor #FAFCFD
+hide empty members
+title Inventory - domain and persistence contracts
+left to right direction
+class StockItem <<entity>> {
+- UUID productId
+- int quantity
++ requireAvailable(...)
++ adjust(...)
++ copy(...)
+}
+class StockMovement <<entity>> {
+- UUID id
+- UUID productId
+- int delta
+- int resultingStock
+- UUID actorId
+- UUID orderId
+- Instant createdAt
+}
+interface StockMovementRepository <<repository>> {
++ List<StockMovement> findAll()
++ void save(StockMovement value)
+}
+interface StockRepository <<repository>> {
++ Optional<StockItem> findById(UUID id)
++ List<StockItem> findAll()
++ void save(StockItem value)
+}
+StockMovement ..> StockItem : productId (UUID)
+StockMovementRepository ..> StockMovement : stores / loads
+class InMemoryStockMovementRepository <<adapter>>
+InMemoryStockMovementRepository ..|> StockMovementRepository
+InMemoryStockMovementRepository --|> MemoryStore
+StockRepository ..> StockItem : stores / loads
+class InMemoryStockRepository <<adapter>>
+InMemoryStockRepository ..|> StockRepository
+InMemoryStockRepository --|> MemoryStore
+abstract class MemoryStore <<shared infrastructure>>
+note "Repository results are detached copies.\nCross-module links use UUIDs, not entity references.\nRecord members denote immutable values." as Scope
+
+class InventoryService <<application>>
+interface InventoryApi <<public API>>
+InventoryService ..|> InventoryApi
+InventoryService --> StockRepository
+InventoryService --> StockMovementRepository
+@enduml

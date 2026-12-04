@@ -1,0 +1,49 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam ArrowColor #33546A
+skinparam classBackgroundColor #EDF4F7
+skinparam classBorderColor #33546A
+skinparam componentBackgroundColor #EDF4F7
+skinparam packageBackgroundColor #FAFCFD
+hide empty members
+title Modular monolith - logical components
+ top to bottom direction
+component "CLI\nShopCli / ConsoleInput" as cli
+component "Composition root\nbootstrap.Shop" as boot
+component "Workflow application\ncheckout / payment / browsing / products" as wf
+package "Business modules - public APIs" as business {
+ component Accounts as accounts
+ component Catalog as catalog
+ component Inventory as inventory
+ component Cart as cart
+ component Ordering as ordering
+ component Payment as payment
+ component Feedback as feedback
+}
+component "Per-module repository adapters\nMemoryStore / SnapshotResource" as memory
+component "FakePaymentGateway\nlocal simulator" as fake
+component "RecoveryChannel\nlocal callback" as recovery
+cli --> wf : workflow APIs
+cli --> business : direct module APIs
+boot ..> wf : constructs / injects
+boot ..> memory : constructs / injects
+wf --> business : consumer ports + adapters
+business --> memory : repository contracts
+payment --> fake : PaymentGateway
+accounts --> recovery : RecoveryChannel
+note bottom of business
+API dependencies inside the module package:
+Catalog, Inventory, Cart, Ordering, Payment -> Accounts
+Cart -> Catalog, Inventory
+Feedback -> Accounts, Catalog, Ordering
+All modules -> shared kernel (Money, Quantity, Rules)
+end note
+note bottom of wf
+Only interfaces are consumed by application code.
+All components run in the same Java process.
+end note
+@enduml

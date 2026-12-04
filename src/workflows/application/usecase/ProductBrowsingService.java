@@ -6,21 +6,21 @@ import workflows.api.ProductBrowsingApi;
 import workflows.api.ProductDetails;
 import workflows.api.ProductQuery;
 import workflows.api.ProductView;
-import workflows.application.port.out.CatalogPort;
+import workflows.application.port.out.CatalogBrowsePort;
 import workflows.application.port.out.FeedbackPort;
-import workflows.application.port.out.InventoryPort;
-import workflows.application.port.out.OrderingPort;
+import workflows.application.port.out.StockReadPort;
+import workflows.application.port.out.SalesReadPort;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
 
 public final class ProductBrowsingService implements ProductBrowsingApi {
-    private final CatalogPort catalog;
-    private final InventoryPort inventory;
-    private final OrderingPort orders;
+    private final CatalogBrowsePort catalog;
+    private final StockReadPort inventory;
+    private final SalesReadPort orders;
     private final FeedbackPort feedback;
-    public ProductBrowsingService(CatalogPort catalog, InventoryPort inventory, OrderingPort orders, FeedbackPort feedback) {
+    public ProductBrowsingService(CatalogBrowsePort catalog, StockReadPort inventory, SalesReadPort orders, FeedbackPort feedback) {
         this.catalog = catalog; this.inventory = inventory; this.orders = orders; this.feedback = feedback;
     }
     @Override public List<ProductView> search(ProductQuery query) {

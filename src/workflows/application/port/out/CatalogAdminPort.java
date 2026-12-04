@@ -4,12 +4,9 @@ import modules.accounts.api.Session;
 import modules.catalog.api.ProductData;
 import modules.catalog.api.ProductSnapshot;
 import java.util.List;
-import java.util.UUID;
 
-public interface CatalogPort {
-    ProductSnapshot detail(UUID id);
-    List<ProductSnapshot> activeProducts();
+/** Consumer-specific workflow boundary: CatalogAdminPort. */
+public interface CatalogAdminPort extends CatalogReadPort {
     List<ProductSnapshot> inventory(Session session);
     ProductSnapshot create(Session session, ProductData data);
-    void requireActiveCategory(UUID id);
 }

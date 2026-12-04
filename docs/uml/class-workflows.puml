@@ -1,0 +1,49 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam ArrowColor #33546A
+skinparam classBackgroundColor #EDF4F7
+skinparam classBorderColor #33546A
+skinparam componentBackgroundColor #EDF4F7
+skinparam packageBackgroundColor #FAFCFD
+hide empty members
+title Workflow dependencies after interface segregation
+left to right direction
+class CheckoutUseCase
+class OrderPaymentService
+class ProductManagementService
+class ProductBrowsingService
+interface CatalogReadPort
+interface CatalogBrowsePort
+interface CatalogAdminPort
+interface StockAvailabilityPort
+interface OrderStockPort
+interface StockReadPort
+interface StockManagementPort
+interface OrderCreationPort
+interface OrderPaymentPort
+interface SalesReadPort
+interface UnitOfWork
+CatalogBrowsePort --|> CatalogReadPort
+CatalogAdminPort --|> CatalogReadPort
+OrderStockPort --|> StockAvailabilityPort
+StockManagementPort --|> StockReadPort
+CheckoutUseCase --> CatalogReadPort
+CheckoutUseCase --> StockAvailabilityPort
+CheckoutUseCase --> OrderCreationPort
+CheckoutUseCase --> UnitOfWork
+OrderPaymentService --> CatalogReadPort
+OrderPaymentService --> OrderStockPort
+OrderPaymentService --> OrderPaymentPort
+OrderPaymentService --> UnitOfWork
+ProductManagementService --> CatalogAdminPort
+ProductManagementService --> StockManagementPort
+ProductManagementService --> UnitOfWork
+ProductBrowsingService --> CatalogBrowsePort
+ProductBrowsingService --> StockReadPort
+ProductBrowsingService --> SalesReadPort
+note "AccountsPort, CartPort, FeedbackPort and PaymentPort\nremain unchanged; see full class inventory for all dependencies." as Scope
+@enduml
