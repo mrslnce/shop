@@ -1,6 +1,7 @@
 # Generated build outputs and local tooling
 /target/
 /tools/
+/samples/
 graphify-out/
 __pycache__/
 *.py[cod]
