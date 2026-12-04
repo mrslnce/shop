@@ -9,21 +9,21 @@ import modules.payment.api.PaymentVerification;
 import modules.payment.api.PaymentView;
 import shared.kernel.ShopException;
 import workflows.api.PaymentFlowApi;
-import workflows.application.port.out.CatalogPort;
-import workflows.application.port.out.InventoryPort;
-import workflows.application.port.out.OrderingPort;
+import workflows.application.port.out.CatalogReadPort;
+import workflows.application.port.out.OrderStockPort;
+import workflows.application.port.out.OrderPaymentPort;
 import workflows.application.port.out.PaymentPort;
 import workflows.application.port.out.UnitOfWork;
 import java.util.List;
 import java.util.UUID;
 
 public final class OrderPaymentService implements PaymentFlowApi {
-    private final OrderingPort orders;
-    private final CatalogPort catalog;
-    private final InventoryPort inventory;
+    private final OrderPaymentPort orders;
+    private final CatalogReadPort catalog;
+    private final OrderStockPort inventory;
     private final PaymentPort payments;
     private final UnitOfWork unitOfWork;
-    public OrderPaymentService(OrderingPort orders, CatalogPort catalog, InventoryPort inventory,
+    public OrderPaymentService(OrderPaymentPort orders, CatalogReadPort catalog, OrderStockPort inventory,
                                PaymentPort payments, UnitOfWork unitOfWork) {
         this.orders = orders; this.catalog = catalog; this.inventory = inventory; this.payments = payments; this.unitOfWork = unitOfWork;
     }

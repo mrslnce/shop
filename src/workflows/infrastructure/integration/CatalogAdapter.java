@@ -4,11 +4,12 @@ import modules.accounts.api.Session;
 import modules.catalog.api.CatalogApi;
 import modules.catalog.api.ProductData;
 import modules.catalog.api.ProductSnapshot;
-import workflows.application.port.out.CatalogPort;
+import workflows.application.port.out.CatalogBrowsePort;
+import workflows.application.port.out.CatalogAdminPort;
 import java.util.List;
 import java.util.UUID;
 
-public final class CatalogAdapter implements CatalogPort {
+public final class CatalogAdapter implements CatalogBrowsePort, CatalogAdminPort {
     private final CatalogApi provider;
     public CatalogAdapter(CatalogApi provider) { this.provider = provider; }
     @Override public ProductSnapshot detail(UUID id) { return provider.detail(id); }

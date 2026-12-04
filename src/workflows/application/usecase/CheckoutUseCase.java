@@ -10,21 +10,21 @@ import shared.kernel.ShopException;
 import workflows.api.CheckoutApi;
 import workflows.application.port.out.AccountsPort;
 import workflows.application.port.out.CartPort;
-import workflows.application.port.out.CatalogPort;
-import workflows.application.port.out.InventoryPort;
-import workflows.application.port.out.OrderingPort;
+import workflows.application.port.out.CatalogReadPort;
+import workflows.application.port.out.StockAvailabilityPort;
+import workflows.application.port.out.OrderCreationPort;
 import workflows.application.port.out.UnitOfWork;
 import java.util.UUID;
 
 public final class CheckoutUseCase implements CheckoutApi {
     private final AccountsPort accounts;
     private final CartPort carts;
-    private final CatalogPort catalog;
-    private final InventoryPort inventory;
-    private final OrderingPort orders;
+    private final CatalogReadPort catalog;
+    private final StockAvailabilityPort inventory;
+    private final OrderCreationPort orders;
     private final UnitOfWork unitOfWork;
-    public CheckoutUseCase(AccountsPort accounts, CartPort carts, CatalogPort catalog, InventoryPort inventory,
-                           OrderingPort orders, UnitOfWork unitOfWork) {
+    public CheckoutUseCase(AccountsPort accounts, CartPort carts, CatalogReadPort catalog, StockAvailabilityPort inventory,
+                           OrderCreationPort orders, UnitOfWork unitOfWork) {
         this.accounts = accounts; this.carts = carts; this.catalog = catalog; this.inventory = inventory;
         this.orders = orders; this.unitOfWork = unitOfWork;
     }
