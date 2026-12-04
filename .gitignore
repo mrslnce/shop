@@ -1,1 +1,10 @@
+# Generated build outputs and local tooling
+/target/
+/tools/
 graphify-out/
+__pycache__/
+*.py[cod]
+
+# Local IDE metadata
+.idea/
+*.iml

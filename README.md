@@ -79,8 +79,7 @@ java -jar target/domain-store-1.0.0.jar < samples/admin-flow.txt
 ## ساختار و مستندات
 
 ```text
-src/main/java/ir/ac/store/
-├── Main.java                  نقطهٔ ورود سازگار با فرمان قبلی
+src/
 ├── bootstrap/                 ساخت و اتصال وابستگی‌ها و دادهٔ نمونه
 ├── presentation/cli/          ورودی و خروجی ترمینال
 ├── shared/
@@ -133,11 +132,36 @@ Workflowها از `UnitOfWork` استفاده می‌کنند. پیاده‌سا
 با هم انجام می‌شوند. تماس با درگاه بیرون از commit محلی است. این تضمین برای اجرای تک‌نخی و درون‌حافظه‌ای است؛
 با خروج فرایند داده‌ها از بین می‌روند.
 
-بررسی ساختار بدون دریافت وابستگی:
+سورس‌ها مستقیم زیر `src/` و تست‌ها زیر `tests/` هستند. مسیرها با `sourceDirectory` و
+`testSourceDirectory` در `pom.xml` تنظیم شده‌اند. پکیج‌ها با `bootstrap`، `modules`، `workflows`،
+`shared` و `presentation` شروع می‌شوند؛ نقطهٔ ورود برنامه `bootstrap.Main` است.
+
+تست‌ها بر اساس مسئولیت در مسیرهای زیر قرار دارند:
+
+```text
+tests/
+├── architecture/
+├── modules/
+│   ├── accounts/
+│   ├── catalog/
+│   └── payment/
+├── workflows/
+├── presentation/cli/
+├── shared/
+│   ├── kernel/
+│   └── infrastructure/memory/
+└── support/                   Fixture مشترک تست‌ها
+```
+
+بررسی مسیر پکیج‌های سورس و تست، مرز ماژول‌ها و وابستگی‌های دوری، با تست‌های معماری انجام می‌شود:
 
 ```sh
-python3 tools/check_sources.py
+sh ./mvnw test
 ```
+
+`tools/` از پروژه حذف شده و برای ابزارهای محلی احتمالی ignore می‌شود.
+`target/` خروجی خودکار Maven است و پس از build دوباره ساخته می‌شود؛ خروجی‌های آن و کش‌های تحلیل
+و Python وارد Git نمی‌شوند. `.mvn/`، `mvnw` و `samples/` جزو فایل‌های پروژه باقی می‌مانند.
 
 مستندات تحویل قبلی در مسیرهای زیر مربوط به مدل پیش از این بازطراحی‌اند:
 
@@ -146,5 +170,4 @@ python3 tools/check_sources.py
 - کاتالوگ کامل اعضای کلاس‌ها: `../phase-01/section-2/docs/class-catalog.md`
 - PDF نهایی: `../output/pdf/phase-1-domain-model.pdf`
 
-`tools/build_docs.py` ابزار تولید اسناد تحویل قبلی است و از ورودی‌های همان تحویل استفاده می‌کند.
 ساختار فعلی در این README و قراردادهای داخل `src` مستند شده است.
