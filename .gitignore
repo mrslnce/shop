@@ -2,6 +2,8 @@
 /target/
 /tools/
 /samples/
+/docs/
+/output/
 graphify-out/
 __pycache__/
 *.py[cod]
