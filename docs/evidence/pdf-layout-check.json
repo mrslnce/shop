@@ -1,0 +1,188 @@
+{
+  "pages": [
+    {
+      "page": 1,
+      "title": "مستند طراحی فروشگاه",
+      "bodyFontPt": 11.5,
+      "contentBottomPt": 354.1,
+      "footerTopPt": 566.28
+    },
+    {
+      "page": 2,
+      "title": "۱. معرفی سیستم و مرزهای اجرا",
+      "bodyFontPt": 11.5,
+      "contentBottomPt": 456.6,
+      "footerTopPt": 566.28
+    },
+    {
+      "page": 3,
+      "title": "۲. قواعد اصلی و رفتار تراکنش",
+      "bodyFontPt": 11.5,
+      "contentBottomPt": 409.6,
+      "footerTopPt": 566.28
+    },
+    {
+      "page": 4,
+      "title": "۳. بررسی و اصلاح SOLID",
+      "bodyFontPt": 11.5,
+      "contentBottomPt": 468.6,
+      "footerTopPt": 566.28
+    },
+    {
+      "page": 5,
+      "title": "۴. قراردادهای کوچک‌تر برای workflowها",
+      "bodyFontPt": 11.5,
+      "contentBottomPt": 331.4,
+      "footerTopPt": 566.28
+    },
+    {
+      "page": 6,
+      "title": "۵. نمودار کلاس: لایهٔ هماهنگی",
+      "diagram": "class-workflows.svg",
+      "diagramMainTextApproxPt": 9.3,
+      "widthPt": 841.89,
+      "heightPt": 595.28
+    },
+    {
+      "page": 7,
+      "title": "نمودار کلاس: حساب‌ها",
+      "diagram": "class-accounts.svg",
+      "diagramMainTextApproxPt": 9.1,
+      "widthPt": 1190.55,
+      "heightPt": 841.89
+    },
+    {
+      "page": 8,
+      "title": "نمودار کلاس: کاتالوگ",
+      "diagram": "class-catalog.svg",
+      "diagramMainTextApproxPt": 9.5,
+      "widthPt": 1190.55,
+      "heightPt": 841.89
+    },
+    {
+      "page": 9,
+      "title": "نمودار کلاس: موجودی",
+      "diagram": "class-inventory.svg",
+      "diagramMainTextApproxPt": 11.4,
+      "widthPt": 1190.55,
+      "heightPt": 841.89
+    },
+    {
+      "page": 10,
+      "title": "نمودار کلاس: سبد",
+      "diagram": "class-cart.svg",
+      "diagramMainTextApproxPt": 12.0,
+      "widthPt": 1190.55,
+      "heightPt": 841.89
+    },
+    {
+      "page": 11,
+      "title": "نمودار کلاس: سفارش",
+      "diagram": "class-ordering.svg",
+      "diagramMainTextApproxPt": 10.5,
+      "widthPt": 1190.55,
+      "heightPt": 841.89
+    },
+    {
+      "page": 12,
+      "title": "نمودار کلاس: پرداخت",
+      "diagram": "class-payment.svg",
+      "diagramMainTextApproxPt": 9.6,
+      "widthPt": 841.89,
+      "heightPt": 595.28
+    },
+    {
+      "page": 13,
+      "title": "نمودار کلاس: بازخورد",
+      "diagram": "class-feedback.svg",
+      "diagramMainTextApproxPt": 12.4,
+      "widthPt": 1190.55,
+      "heightPt": 841.89
+    },
+    {
+      "page": 14,
+      "title": "۶. نمودار شیء: سفارش پرداخت‌شده",
+      "diagram": "object-paid-order.svg",
+      "diagramMainTextApproxPt": 9.9,
+      "widthPt": 1190.55,
+      "heightPt": 841.89
+    },
+    {
+      "page": 15,
+      "title": "۷. نمودار فعالیت: ثبت سفارش",
+      "diagram": "activity-checkout.svg",
+      "diagramMainTextApproxPt": 8.6,
+      "widthPt": 841.89,
+      "heightPt": 595.28
+    },
+    {
+      "page": 16,
+      "title": "۸. نمودار فعالیت: تأیید پرداخت",
+      "diagram": "activity-payment.svg",
+      "diagramMainTextApproxPt": 9.0,
+      "widthPt": 595.28,
+      "heightPt": 841.89
+    },
+    {
+      "page": 17,
+      "title": "نمودار فعالیت: ثبت محلی تسویه",
+      "diagram": "activity-payment-commit.svg",
+      "diagramMainTextApproxPt": 8.2,
+      "widthPt": 841.89,
+      "heightPt": 595.28
+    },
+    {
+      "page": 18,
+      "title": "۹. نمودار کامپوننت",
+      "diagram": "component-system.svg",
+      "diagramMainTextApproxPt": 8.8,
+      "widthPt": 1190.55,
+      "heightPt": 841.89
+    },
+    {
+      "page": 19,
+      "title": "۱۰. نمودار استقرار",
+      "diagram": "deployment-system.svg",
+      "diagramMainTextApproxPt": 11.0,
+      "widthPt": 1190.55,
+      "heightPt": 841.89
+    },
+    {
+      "page": 20,
+      "title": "۱۱. نمودار Sequence: بخش امتیازی",
+      "diagram": "sequence-payment.svg",
+      "diagramMainTextApproxPt": 11.6,
+      "widthPt": 1683.78,
+      "heightPt": 1190.55
+    },
+    {
+      "page": 21,
+      "title": "۱۲. گردش‌کار Git و مسئولیت گروه",
+      "bodyFontPt": 11.5,
+      "contentBottomPt": 439.2,
+      "footerTopPt": 566.28
+    },
+    {
+      "page": 22,
+      "title": "۱۳. سیاست commit و تحویل نهایی",
+      "bodyFontPt": 11.5,
+      "contentBottomPt": 328.1,
+      "footerTopPt": 566.28
+    },
+    {
+      "page": 23,
+      "title": "۱۴. اعتبارسنجی و قابلیت ردیابی",
+      "bodyFontPt": 11.5,
+      "contentBottomPt": 484.2,
+      "footerTopPt": 566.28
+    },
+    {
+      "page": 24,
+      "title": "۱۵. فایل‌های تحویل و بازتولید",
+      "bodyFontPt": 11,
+      "contentBottomPt": 542.2,
+      "footerTopPt": 566.28
+    }
+  ],
+  "overflow": false
+}
